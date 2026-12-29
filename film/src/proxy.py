@@ -47,5 +47,7 @@ t0 = time.time()
 for n in range(n0, n1):
     p.stdin.write(frame(s, n, sub=sub))
 p.stdin.close()
-p.wait()
+status = p.wait()
+if status:
+    sys.exit(status)
 print('%d frames, %.1f per second' % (n1 - n0, (n1 - n0) / (time.time() - t0)))
